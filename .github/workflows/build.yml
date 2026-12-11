@@ -16,6 +16,6 @@ jobs:
       - run: unzip -o SimpleTab-source.zip
       - run: mvn -B package
         working-directory: TabPlugin
-      - run: gh release create v1.0.${{ github.run_number }} TabPlugin/target/SimpleTab-1.0.0.jar --title "SimpleTab" --notes "Build"
+      - run: gh release create v1.0.${{ github.run_number }} TabPlugin/target/SimpleTab-1.0.1.jar --title "SimpleTab" --notes "Build"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
