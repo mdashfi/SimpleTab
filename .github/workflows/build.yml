@@ -1,0 +1,21 @@
+name: Build
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: unzip -o SimpleTab-source.zip
+      - run: mvn -B package
+        working-directory: TabPlugin
+      - run: gh release create v1.0.${{ github.run_number }} TabPlugin/target/SimpleTab-1.0.0.jar --title "SimpleTab" --notes "Build"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
